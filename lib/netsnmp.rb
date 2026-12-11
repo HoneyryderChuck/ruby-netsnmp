@@ -22,8 +22,7 @@ module NETSNMP
   #
   #  type priv_protocol = :aes | :aes128 | :aes192 | :aes256 | :des
   #
-  #  type varbind_options = {oid: String, value: Varbind::varbind_value }
-  #                       | {oid: String, value: Varbind::varbind_value, type: oid_type}
+  #  type varbind_options = {oid: String, value: Varbind::varbind_value, ?type: oid_type}
   #
   #  interface _Logger
   #    def <<: (string) -> void
