@@ -34,6 +34,7 @@ jobs:
           - "3.3"
           - "3.4"
           - "4.0"
+          - "4.1"
           - "jruby"
           - "truffleruby"
     steps:
@@ -63,7 +64,7 @@ jobs:
             ./docker-compose-${{matrix.ruby}}.yml
           test-container: netsnmp_no_xorcist
           test-command: /home/spec/support/specs.sh
-        if: matrix.ruby == '4.0'
+        if: matrix.ruby == '4.1'
       - name: Upload coverage
         uses: actions/upload-artifact@v4
         with:
@@ -82,7 +83,7 @@ jobs:
       - name: load ruby
         uses: ruby/setup-ruby@v1
         with:
-          ruby-version: '4.0'
+          ruby-version: '4.1'
           bundler-cache: true
       - name: Run lint
         run: bundle exec rake rubocop
@@ -96,7 +97,7 @@ jobs:
       - name: load ruby
         uses: ruby/setup-ruby@v1
         with:
-          ruby-version: '4.0'
+          ruby-version: '4.1'
           bundler-cache: true
       - name: Check sig/ is synched
         run: bundle exec rake sig:verify
@@ -115,7 +116,7 @@ jobs:
       - name: Setup Ruby
         uses: ruby/setup-ruby@v1
         with:
-          ruby-version: 4.0
+          ruby-version: 4.1
           bundler-cache: true
 
       - name: Download coverage results
