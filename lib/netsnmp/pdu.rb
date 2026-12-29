@@ -42,7 +42,7 @@ module NETSNMP
 
     # factory method that abstracts initialization of the pdu types that the library supports.
     #
-    # @param [Symbol] type the type of pdu structure to build
+    # @param [Symbol] pdu_type the type of pdu structure to build
     #
     #: (pdu_type, **untyped) -> instance
     def self.build(type, **args)
@@ -81,8 +81,8 @@ module NETSNMP
     # @rbs error_index: Integer
     # @rbs varbinds: Array[varbind_options]
     def initialize(type:,
-                   version:,
-                   community:,
+                   version: 2,
+                   community: "",
                    request_id: SecureRandom.random_number(MAXREQUESTID),
                    error_status: 0,
                    error_index: 0,
